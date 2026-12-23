@@ -140,47 +140,70 @@ class TasbihViewModel(application: Application) : AndroidViewModel(application) 
     private fun observeSpeechTranscripts() {
         viewModelScope.launch {
             voiceManager.transcriptEvents.collect { event ->
-                val state = uiState.value
-                val focusId = if (state.settings.autoDetectAll) null else state.activeDhikr?.id
-                val rawMatches = ArabicTextNormalizer.matchUtterance(
-                    rawUtterance = event.text,
-                    candidates = state.dhikrList,
+                processTranscriptEvent(
+                    candidates = event.candidates,
+                    isFinal = event.isFinal,
+                )
+            }
+        }
+    }
+
+    fun processTranscriptEvent(
+        candidates: List<String>,
+        isFinal: Boolean,
+        nowMs: Long = System.currentTimeMillis(),
+    ) {
+        val state = uiState.value
+        val dhikrItems = state.dhikrList
+        if (dhikrItems.isEmpty()) return
+
+        val focusId = if (state.settings.autoDetectAll) null else state.activeDhikr?.id
+        // Evaluate all hypotheses returned by SpeechRecognizer and pick the first/best matching one
+        val rawMatches = candidates.asSequence()
+            .map { text ->
+                ArabicTextNormalizer.matchUtterance(
+                    rawUtterance = text,
+                    candidates = dhikrItems,
                     focusModeOnlyDhikrId = focusId,
                 )
-                val filtered = debounceTracker.filterNewMatches(
-                    matches = rawMatches,
-                    nowMs = System.currentTimeMillis(),
-                    cooldownMs = state.settings.cooldownMs,
-                    isFinalResult = event.isFinal,
-                )
-                for (match in filtered) {
-                    val dhikr = state.dhikrList.firstOrNull { it.id == match.dhikr.id } ?: continue
-                    val newCount = dhikr.currentSessionCount + match.occurrenceCount
-                    val hitMilestone = dhikr.currentSessionCount < dhikr.targetCount &&
-                        newCount >= dhikr.targetCount
+            }
+            .firstOrNull { it.isNotEmpty() }
+            .orEmpty()
 
-                    repository.recordTasbih(
-                        dhikr = dhikr,
-                        delta = match.occurrenceCount,
-                        source = TasbihEventEntity.SOURCE_VOICE,
-                    )
-                    // In auto-detect mode, smoothly switch the focal ring to the recognized Dhikr
-                    if (state.settings.autoDetectAll && state.settings.selectedDhikrId != dhikr.id) {
-                        repository.setSelectedDhikrId(dhikr.id)
-                    }
-                    pulseSeq++
-                    _lastPulse.value = IncrementPulse(
-                        dhikrTitle = dhikr.title,
-                        delta = match.occurrenceCount,
-                        seq = pulseSeq,
-                    )
-                    feedbackPlayer.triggerFeedback(
-                        hapticEnabled = state.settings.hapticEnabled,
-                        soundEnabled = state.settings.soundEnabled,
-                        isGoalMilestone = hitMilestone,
-                    )
+        val filtered = debounceTracker.filterNewMatches(
+            matches = rawMatches,
+            nowMs = nowMs,
+            cooldownMs = state.settings.cooldownMs,
+            isFinalResult = isFinal,
+        )
+        for (match in filtered) {
+            val dhikr = dhikrItems.firstOrNull { it.id == match.dhikr.id } ?: continue
+            val newCount = dhikr.currentSessionCount + match.occurrenceCount
+            val hitMilestone = dhikr.currentSessionCount < dhikr.targetCount &&
+                newCount >= dhikr.targetCount
+
+            viewModelScope.launch {
+                repository.recordTasbih(
+                    dhikr = dhikr,
+                    delta = match.occurrenceCount,
+                    source = TasbihEventEntity.SOURCE_VOICE,
+                )
+                // In auto-detect mode, smoothly switch the focal ring to the recognized Dhikr
+                if (state.settings.autoDetectAll && state.settings.selectedDhikrId != dhikr.id) {
+                    repository.setSelectedDhikrId(dhikr.id)
                 }
             }
+            pulseSeq++
+            _lastPulse.value = IncrementPulse(
+                dhikrTitle = dhikr.title,
+                delta = match.occurrenceCount,
+                seq = pulseSeq,
+            )
+            feedbackPlayer.triggerFeedback(
+                hapticEnabled = state.settings.hapticEnabled,
+                soundEnabled = state.settings.soundEnabled,
+                isGoalMilestone = hitMilestone,
+            )
         }
     }
 

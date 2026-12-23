@@ -47,7 +47,7 @@ abstract class TasbihDatabase : RoomDatabase() {
             DhikrEntity(
                 title = "سبحان الله",
                 displayVocalized = "سُبْحَانَ اللَّه",
-                synonymsCsv = "سبحان الله, سبحانلله, سبحن الله, سبحان",
+                synonymsCsv = "سبحان الله, سبحانلله, سبحن الله, صبحان الله",
                 targetCount = 33,
                 sortOrder = 1,
             ),
@@ -75,7 +75,7 @@ abstract class TasbihDatabase : RoomDatabase() {
             DhikrEntity(
                 title = "سبحان الله وبحمده",
                 displayVocalized = "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-                synonymsCsv = "سبحان الله وبحمده, سبحان الله و بحمده, وبحمده",
+                synonymsCsv = "سبحان الله وبحمده, سبحان الله و بحمده, سبحان الله بحمده",
                 targetCount = 100,
                 sortOrder = 5,
             ),

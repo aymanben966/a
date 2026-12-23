@@ -368,13 +368,20 @@ fun EmeraldMicButton(
     onHoldEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val currentOnTapToggle by androidx.compose.runtime.rememberUpdatedState(onTapToggle)
+    val currentOnHoldStart by androidx.compose.runtime.rememberUpdatedState(onHoldStart)
+    val currentOnHoldEnd by androidx.compose.runtime.rememberUpdatedState(onHoldEnd)
+    val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+
     val isActive = micStatus == MicStatus.Listening || micStatus == MicStatus.Processing
+    val isError = micStatus is MicStatus.Error
     val infinite = rememberInfiniteTransition(label = "mic_breath")
     val ringScale by infinite.animateFloat(
         initialValue = 1f,
-        targetValue = 1.24f,
+        targetValue = 1.26f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = FastOutSlowInEasing),
+            animation = tween(900, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse,
         ),
         label = "ring_scale",
@@ -383,11 +390,13 @@ fun EmeraldMicButton(
     val primary = MaterialTheme.colorScheme.primary
     val containerColor = when {
         !isAvailable -> MaterialTheme.colorScheme.surfaceVariant
+        isError -> MaterialTheme.colorScheme.error.copy(alpha = 0.14f)
         isActive -> primary
         else -> MaterialTheme.colorScheme.primaryContainer
     }
     val iconColor = when {
         !isAvailable -> MaterialTheme.colorScheme.onSurfaceVariant
+        isError -> MaterialTheme.colorScheme.error
         isActive -> MaterialTheme.colorScheme.onPrimary
         else -> primary
     }
@@ -402,31 +411,51 @@ fun EmeraldMicButton(
                     .size(84.dp)
                     .scale(ringScale)
                     .clip(CircleShape)
-                    .background(primary.copy(alpha = 0.18f))
+                    .background(primary.copy(alpha = 0.20f))
             )
         }
 
-        Box(
-            modifier = Modifier
+        val buttonModifier = if (listenMode == ListenMode.HOLD && isAvailable) {
+            Modifier
                 .size(76.dp)
                 .clip(CircleShape)
                 .background(containerColor)
                 .testTag("mic_primary_button")
                 .pointerInput(listenMode, isAvailable) {
-                    if (!isAvailable) {
-                        detectTapGestures(onTap = { onTapToggle() })
-                    } else if (listenMode == ListenMode.HOLD) {
-                        detectTapGestures(
-                            onPress = {
-                                onHoldStart()
+                    detectTapGestures(
+                        onPress = {
+                            haptics.performHapticFeedback(
+                                androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
+                            )
+                            currentOnHoldStart()
+                            try {
                                 tryAwaitRelease()
-                                onHoldEnd()
+                            } finally {
+                                currentOnHoldEnd()
                             }
+                        }
+                    )
+                }
+        } else {
+            Modifier
+                .size(76.dp)
+                .clip(CircleShape)
+                .background(containerColor)
+                .clickable(
+                    interactionSource = interactionSource,
+                    indication = androidx.compose.material3.ripple(bounded = true),
+                    onClick = {
+                        haptics.performHapticFeedback(
+                            androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
                         )
-                    } else {
-                        detectTapGestures(onTap = { onTapToggle() })
-                    }
-                },
+                        currentOnTapToggle()
+                    },
+                )
+                .testTag("mic_primary_button")
+        }
+
+        Box(
+            modifier = buttonModifier,
             contentAlignment = Alignment.Center,
         ) {
             Icon(

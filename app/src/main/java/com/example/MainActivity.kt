@@ -106,11 +106,18 @@ private fun TasbihAppRoot(viewModel: TasbihViewModel = viewModel()) {
     val selectedBarIndex by viewModel.selectedBarIndex.collectAsStateWithLifecycle()
 
     var showSplash by remember { mutableStateOf(true) }
+    var startMicAfterPermission by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) { granted ->
         viewModel.updateMicPermission(granted)
+        if (granted && startMicAfterPermission &&
+            uiState.settings.listenMode == com.example.data.local.ListenMode.CONTINUOUS
+        ) {
+            viewModel.toggleContinuousListening()
+        }
+        startMicAfterPermission = false
     }
 
     LaunchedEffect(Unit) {
@@ -222,6 +229,7 @@ private fun TasbihAppRoot(viewModel: TasbihViewModel = viewModel()) {
                                 HomeScreen(
                                     state = uiState,
                                     onRequestMicPermission = {
+                                        startMicAfterPermission = true
                                         permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                     },
                                     onMicToggle = viewModel::toggleContinuousListening,
@@ -276,6 +284,7 @@ private fun TasbihAppRoot(viewModel: TasbihViewModel = viewModel()) {
                                     onSetSound = viewModel::setSoundEnabled,
                                     onSetThemeMode = viewModel::setThemeMode,
                                     onRequestMicPermission = {
+                                        startMicAfterPermission = true
                                         permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                                     },
                                     onClearHistory = viewModel::clearHistory,
