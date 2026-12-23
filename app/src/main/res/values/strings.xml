@@ -1,0 +1,113 @@
+<resources>
+    <string name="app_name">تسبيح صوتي</string>
+    <string name="app_subtitle">تطبيق التسبيح الذكي بالصوت</string>
+    <string name="app_creator_credit">من صنع أيمن بن طالب</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_library">الأذكار</string>
+    <string name="nav_stats">الإحصائيات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Status -->
+    <string name="mic_status_listening">الميكروفون نشط - تحدث الآن</string>
+    <string name="mic_status_processing">جاري المعالجة والتحقق…</string>
+    <string name="mic_status_stopped">الميكروفون متوقف</string>
+    <string name="mic_status_hold_prompt">اضغط مطولاً للتحدث</string>
+    <string name="mic_status_unavailable">التعرف الصوتي غير متوفر — العداد اليدوي جاهز</string>
+    <string name="mic_permission_needed">مطلوب إذن الميكروفون للتسبيح الصوتي</string>
+    <string name="mic_permission_grant">منح الإذن</string>
+    <string name="mic_permission_explanation">يستخدم التطبيق الميكروفون فقط لتحويل نطقك للأذكار إلى عد تلقائي. لا يتم تسجيل أو حفظ أي مقاطع صوتية.</string>
+
+    <!-- Modes -->
+    <string name="mode_auto_detect">تعرف تلقائي شامل</string>
+    <string name="mode_focus_single">تركيز على صيغة محددة</string>
+
+    <!-- Counter actions -->
+    <string name="action_increment">+1</string>
+    <string name="action_reset">إعادة ضبط</string>
+    <string name="action_set_goal">تحديد الهدف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_add_custom">إضافة صيغة جديدة</string>
+    <string name="action_edit_custom">تعديل الصيغة</string>
+    <string name="action_mute">كتم</string>
+    <string name="action_unmute">تشغيل</string>
+    <string name="last_heard_prefix">آخر عبارة: </string>
+    <string name="current_wird">الورد الحالي</string>
+
+    <!-- Library tabs -->
+    <string name="tab_all">الكل</string>
+    <string name="tab_basic">الأساسية</string>
+    <string name="tab_custom">المخصصة</string>
+    <string name="empty_custom_title">لا توجد صيغ مخصصة بعد</string>
+    <string name="empty_custom_desc">أضف أذكارك الخاصة مع مرادفات النطق ليتم التعرف عليها صوتياً.</string>
+
+    <!-- Custom dialog -->
+    <string name="field_dhikr_title">نص الذكر</string>
+    <string name="field_dhikr_synonyms">مرادفات النطق (افصل بفاصلة)</string>
+    <string name="field_dhikr_goal">الهدف الرقمي</string>
+    <string name="validation_title_required">يرجى إدخال نص الذكر</string>
+    <string name="validation_goal_invalid">يرجى إدخال هدف صحيح أكبر من صفر</string>
+
+    <!-- Reset confirmation -->
+    <string name="reset_dialog_title">إعادة ضبط العداد؟</string>
+    <string name="reset_dialog_message">سيتم تصفير عداد هذه الجلسة الحالية مع الاحتفاظ بسجل الإحصائيات المحفوظ.</string>
+
+    <!-- Statistics -->
+    <string name="stats_title">الإحصائيات والتقدم</string>
+    <string name="stats_period_daily">يومي</string>
+    <string name="stats_period_weekly">أسبوعي</string>
+    <string name="stats_total">الإجمالي</string>
+    <string name="stats_streak">التتابع اليومي</string>
+    <string name="stats_daily_avg">متوسط اليوم</string>
+    <string name="stats_top_dhikr">الأكثر تكراراً</string>
+    <string name="stats_goals_reached">أهداف مكتملة</string>
+    <string name="stats_chart_weekly_title">المسار الأسبوعي للتسبيح</string>
+    <string name="stats_chart_hourly_title">توزيع اليوم حسب الساعات</string>
+    <string name="stats_chart_donut_title">توزيع الأذكار</string>
+    <string name="stats_breakdown_title">تفصيل كل صيغة</string>
+    <string name="stats_recent_sessions">سجل الجلسات الأخيرة</string>
+    <string name="stats_empty_title">لا توجد تسبيحات مسجلة بعد</string>
+    <string name="stats_empty_desc">ابدأ التسبيح صوتياً أو يدوياً لتظهر رسومك البيانية وتقدمك هنا.</string>
+    <string name="stats_source_voice">صوتي</string>
+    <string name="stats_source_manual">يدوي</string>
+    <string name="stats_tasbih_unit">تسبيحة</string>
+    <string name="stats_days_unit">يوم</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات والتحكم</string>
+    <string name="setting_listen_mode">نمط الاستماع الصوتي</string>
+    <string name="setting_listen_continuous">استماع مستمر</string>
+    <string name="setting_listen_hold">اضغط للاستمرار</string>
+    <string name="setting_cooldown">فترة منع التكرار (Debounce)</string>
+    <string name="setting_cooldown_desc">تمنع احتساب الكلمة الواحدة مرتين خلال أجزاء من الثانية</string>
+    <string name="setting_haptic">الاهتزاز عند العد</string>
+    <string name="setting_haptic_desc">اهتزاز خفيف ومريح مع كل تسبيحة</string>
+    <string name="setting_sound">صوت نقرة ناعم</string>
+    <string name="setting_sound_desc">تنبيه صوتي هادئ عند زيادة العداد</string>
+    <string name="setting_theme">المظهر</string>
+    <string name="setting_theme_system">تلقائي</string>
+    <string name="setting_theme_light">نهاري</string>
+    <string name="setting_theme_dark">ليلي</string>
+    <string name="setting_privacy_title">الخصوصية والعمل دون إنترنت</string>
+    <string name="setting_privacy_desc">جميع الأذكار والإحصائيات محفوظة محلياً على جهازك فقط. عند توفر حزمة اللغة العربية على الجهاز يعمل التعرف الصوتي دون إنترنت.</string>
+    <string name="setting_clear_history">مسح سجل الإحصائيات</string>
+    <string name="setting_clear_history_confirm">هل أنت متأكد من مسح سجل التسبيحات اليومية والأسبوعية؟ لا يمكن التراجع عن هذه الخطوة.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_mic_button">زر الميكروفون للتسبيح الصوتي</string>
+    <string name="cd_increment_button">زيادة العداد بمقدار واحد</string>
+    <string name="cd_reset_button">إعادة ضبط العداد الحالي</string>
+    <string name="cd_settings_button">فتح الإعدادات</string>
+    <string name="cd_sound_toggle">كتم أو تشغيل الصوت</string>
+    <string name="cd_add_dhikr">إضافة صيغة ذكر جديدة</string>
+    <string name="cd_edit_dhikr">تعديل صيغة الذكر</string>
+    <string name="cd_delete_dhikr">حذف صيغة الذكر</string>
+    <string name="cd_prev_period">الفترة السابقة</string>
+    <string name="cd_next_period">الفترة التالية</string>
+    <string name="cd_app_logo">شعار تطبيق تسبيح صوتي</string>
+    <string name="cd_back">رجوع</string>
+</resources>

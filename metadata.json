@@ -1,0 +1,6 @@
+{
+  "name": "تسبيح صوتي",
+  "description": "تطبيق ذكي للتسبيح الصوتي باللغة العربية يحسب الأذكار تلقائياً عبر الميكروفون مع إحصائيات يومية وأسبوعية وحفظ محلي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
